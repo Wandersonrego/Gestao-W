@@ -2,7 +2,6 @@
 import { auth, db } from "./firebase.js";
 
 import {
-  signInWithEmailAndPassword,
   onAuthStateChanged,
   signOut
 } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
@@ -247,6 +246,7 @@ function notify(message) {
   }, 2800);
 }
 
+
 // ========================================
 // AUTENTICAÇÃO
 // ========================================
@@ -257,14 +257,7 @@ function allowed(user) {
       .includes(user.email.toLowerCase());
 }
 
-function showLogin(error = "") {
-  $("loginScreen").classList.remove("hidden");
-  $("appShell").classList.add("hidden");
-  $("loginError").textContent = error;
-}
-
 function showApp(user) {
-  $("loginScreen").classList.add("hidden");
   $("appShell").classList.remove("hidden");
 
   $("userName").textContent = user.email.split("@")[0];
@@ -1422,38 +1415,10 @@ function exportCsv() {
 // EVENTOS
 // ========================================
 
-$("loginForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  $("loginError").textContent = "";
-
-  try {
-    const credential = await signInWithEmailAndPassword(
-      auth,
-      $("loginEmail").value.trim(),
-      $("loginPassword").value
-    );
-
-    if (!allowed(credential.user)) {
-      await signOut(auth);
-
-      showLogin(
-        "Este e-mail não está autorizado a acessar o sistema."
-      );
-    }
-
-  } catch (error) {
-    showLogin(
-      error.code === "auth/invalid-credential"
-        ? "E-mail ou senha incorretos."
-        : error.message
-    );
-  }
-});
 
 $("logoutBtn").addEventListener("click", () => signOut(auth));
 
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth, async user => {
   if (user && allowed(user)) {
     currentUser = user;
 
@@ -1462,14 +1427,15 @@ onAuthStateChanged(auth, user => {
 
   } else {
     cleanListeners();
-
     currentUser = null;
 
+    $("appShell").classList.add("hidden");
+
     if (user) {
-      signOut(auth);
+      await signOut(auth);
     }
 
-    showLogin();
+    window.location.replace("./login.html");
   }
 });
 

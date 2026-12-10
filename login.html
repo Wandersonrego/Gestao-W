@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090f">
+
+  <title>Entrar | STOCKFLOW</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+  <main class="login-container">
+
+    <section class="login-card">
+
+      <div class="brand">
+        <div class="brand-icon">S</div>
+        <span>STOCK<span class="brand-highlight">FLOW</span></span>
+      </div>
+
+      <div class="login-heading">
+        <span class="eyebrow">ÁREA RESTRITA</span>
+        <h1>Bem-vindo de volta.</h1>
+        <p>Entre na sua conta para acessar o painel.</p>
+      </div>
+
+      <form id="loginForm">
+
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="seu@email.com"
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <div class="password-label">
+            <label for="password">Senha</label>
+          </div>
+
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="password"
+              placeholder="Digite sua senha"
+              autocomplete="current-password"
+              required
+            >
+
+            <button
+              type="button"
+              id="togglePassword"
+              class="toggle-password"
+              aria-label="Mostrar senha"
+            >
+              Mostrar
+            </button>
+          </div>
+        </div>
+
+        <p id="loginMessage" class="login-message" aria-live="polite"></p>
+
+        <button type="submit" id="loginButton" class="login-button">
+          <span id="buttonText">Entrar na plataforma</span>
+        </button>
+
+      </form>
+
+      <div class="login-footer">
+        <span class="status-dot"></span>
+        Ambiente seguro de acesso
+      </div>
+
+    </section>
+
+    <p class="copyright">
+      © 2026 STOCKFLOW. Todos os direitos reservados.
+    </p>
+
+  </main>
+
+  <script type="module" src="login.js"></script>
+
+</body>
+</html>
