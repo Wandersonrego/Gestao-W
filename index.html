@@ -1,0 +1,1264 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="description" content="STOCKFLOW — Sistema inteligente de gestão de vendas e controle de estoque." />
+  <title>STOCKFLOW — Gestão inteligente</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+
+  <a href="#page-dashboard" class="skip-link">Pular para o conteúdo</a>
+
+  <!-- LOGIN -->
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+
+      <div class="brand-mark large">S</div>
+
+      <div class="eyebrow">GESTÃO INTELIGENTE</div>
+
+      <h1>STOCK<span>FLOW</span></h1>
+
+      <p class="muted">
+        Entre para acessar seu painel de gestão.
+      </p>
+
+      <form id="loginForm">
+
+        <label>
+          E-mail
+          <input
+            id="loginEmail"
+            type="email"
+            autocomplete="username"
+            placeholder="seu@email.com"
+            required
+          >
+        </label>
+
+        <label>
+          Senha
+          <input
+            id="loginPassword"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Sua senha"
+            required
+          >
+        </label>
+
+        <button class="btn primary full" type="submit">
+          Entrar no sistema <span>→</span>
+        </button>
+
+        <p id="loginError" class="form-error" role="alert"></p>
+
+      </form>
+
+      <div class="login-foot">
+        <span>●</span> Acesso privado
+        <span>•</span>
+        Dados sincronizados na nuvem
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- APLICAÇÃO -->
+  <div id="appShell" class="app-shell hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <a class="brand" href="#" aria-label="STOCKFLOW - Início">
+
+        <div class="brand-mark">S</div>
+
+        <div>
+          <strong>STOCK<span>FLOW</span></strong>
+          <small>INVENTORY MANAGEMENT</small>
+        </div>
+
+      </a>
+
+      <div class="side-label">MENU PRINCIPAL</div>
+
+      <nav class="nav" aria-label="Menu principal">
+
+        <button class="nav-link active" data-page="dashboard">
+          <i>◫</i>
+          Visão geral
+        </button>
+
+        <button class="nav-link" data-page="sales">
+          <i>↗</i>
+          Vendas
+          <span class="nav-tag">PDV</span>
+        </button>
+
+        <button class="nav-link" data-page="products">
+          <i>▦</i>
+          Produtos
+        </button>
+
+        <button class="nav-link" data-page="stock">
+          <i>▤</i>
+          Estoque
+        </button>
+
+        <button class="nav-link" data-page="history">
+          <i>◷</i>
+          Movimentações
+        </button>
+
+      </nav>
+
+      <div class="side-label second">ANÁLISE E SISTEMA</div>
+
+      <nav class="nav" aria-label="Análise e configurações">
+
+        <button class="nav-link" data-page="reports">
+          <i>⌁</i>
+          Relatórios
+        </button>
+
+        <button class="nav-link" data-page="settings">
+          <i>⚙</i>
+          Configurações
+        </button>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <div class="sync-indicator">
+          <span></span>
+
+          <div>
+            <b>Banco conectado</b>
+            <small>Sincronização em tempo real</small>
+          </div>
+        </div>
+
+        <button id="logoutBtn" class="logout-btn">
+          ↪ &nbsp; Sair da conta
+        </button>
+
+      </div>
+
+    </aside>
+
+
+    <button
+      id="sidebarBackdrop"
+      class="sidebar-backdrop"
+      aria-label="Fechar menu"
+      type="button"
+    ></button>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-area">
+
+      <!-- TOPO -->
+      <header class="topbar">
+
+        <button
+          id="mobileMenu"
+          class="mobile-menu"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <div class="breadcrumb">
+          Workspace
+          <span>/</span>
+          <b id="pageCrumb">Visão geral</b>
+        </div>
+
+        <div class="top-actions">
+
+          <div class="live-pill">
+            <span></span>
+            AO VIVO
+          </div>
+
+          <div class="user-chip">
+
+            <div class="avatar" id="userAvatar">U</div>
+
+            <div>
+              <b id="userName">Usuário</b>
+              <small>Administrador</small>
+            </div>
+
+          </div>
+
+        </div>
+
+      </header>
+
+
+      <div class="page-wrap">
+
+        <!-- ================================= -->
+        <!-- VISÃO GERAL -->
+        <!-- ================================= -->
+
+        <section id="page-dashboard" class="page active">
+
+          <div class="page-heading">
+
+            <div>
+              <div class="eyebrow">RESUMO DO NEGÓCIO</div>
+
+              <h1>
+                Visão geral<span class="accent-dot">.</span>
+              </h1>
+
+              <p>
+                Acompanhe o desempenho e o estoque em um só lugar.
+              </p>
+            </div>
+
+            <button class="btn primary" data-goto="sales">
+              ＋ Registrar venda
+            </button>
+
+          </div>
+
+
+          <!-- INDICADORES -->
+          <div class="stats-grid">
+
+            <article class="stat-card">
+
+              <div class="stat-top">
+                <span>Faturamento total</span>
+                <span class="stat-icon purple">R$</span>
+              </div>
+
+              <strong id="statRevenue">R$ 0,00</strong>
+
+              <small id="statRevenueNote">Vendas registradas</small>
+
+              <div class="stat-line purple-line"></div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+              <div class="stat-top">
+                <span>Vendas realizadas</span>
+                <span class="stat-icon blue">↗</span>
+              </div>
+
+              <strong id="statSales">0</strong>
+
+              <small>Transações registradas</small>
+
+              <div class="stat-line blue-line"></div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+              <div class="stat-top">
+                <span>Unidades em estoque</span>
+                <span class="stat-icon green">▦</span>
+              </div>
+
+              <strong id="statUnits">0</strong>
+
+              <small id="statProductsNote">Em todos os produtos</small>
+
+              <div class="stat-line green-line"></div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+              <div class="stat-top">
+                <span>Atenção no estoque</span>
+                <span class="stat-icon orange">!</span>
+              </div>
+
+              <strong id="statLow">0</strong>
+
+              <small>Zerados ou com até 5 unidades</small>
+
+              <div class="stat-line orange-line"></div>
+
+            </article>
+
+          </div>
+
+
+          <!-- GRÁFICO E ESTOQUE -->
+          <div class="dashboard-grid">
+
+            <article class="panel chart-panel">
+
+              <div class="panel-heading">
+
+                <div>
+                  <h2>Visão de vendas</h2>
+                  <p>Faturamento por dia — últimos 7 dias</p>
+                </div>
+
+                <span class="subtle-pill">ÚLTIMOS 7 DIAS</span>
+
+              </div>
+
+              <div id="salesChart" class="chart">
+                <div class="empty-chart">
+                  As vendas aparecerão aqui conforme forem registradas.
+                </div>
+              </div>
+
+            </article>
+
+
+            <article class="panel">
+
+              <div class="panel-heading">
+
+                <div>
+                  <h2>Estoque em atenção</h2>
+                  <p>Produtos que precisam de reposição</p>
+                </div>
+
+                <button class="text-btn" data-goto="stock">
+                  Ver estoque →
+                </button>
+
+              </div>
+
+              <div id="lowStockList" class="compact-list">
+                <div class="empty-state">
+                  Nenhum produto cadastrado.
+                </div>
+              </div>
+
+            </article>
+
+          </div>
+
+
+          <!-- ATIVIDADE RECENTE -->
+          <article class="panel recent-panel">
+
+            <div class="panel-heading">
+
+              <div>
+                <h2>Atividade recente</h2>
+                <p>Últimas movimentações do sistema</p>
+              </div>
+
+              <button class="text-btn" data-goto="history">
+                Ver histórico →
+              </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>PRODUTO / MOVIMENTAÇÃO</th>
+                    <th>TIPO</th>
+                    <th>QUANTIDADE</th>
+                    <th>DATA</th>
+                  </tr>
+                </thead>
+
+                <tbody id="recentTable">
+                  <tr>
+                    <td colspan="4" class="empty-cell">
+                      Nenhuma movimentação registrada.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+            </div>
+
+          </article>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- PRODUTOS -->
+        <!-- ================================= -->
+
+        <section id="page-products" class="page">
+
+          <div class="page-heading">
+
+            <div>
+              <div class="eyebrow">CATÁLOGO</div>
+
+              <h1>
+                Produtos<span class="accent-dot">.</span>
+              </h1>
+
+              <p>
+                Gerencie seu catálogo, preços e níveis de estoque.
+              </p>
+            </div>
+
+            <div class="heading-actions">
+
+              <button class="btn secondary" id="importInitialBtn">
+                ↓ Cadastrar lista inicial
+              </button>
+
+              <button class="btn primary" id="addProductBtn">
+                ＋ Novo produto
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="toolbar">
+
+            <label class="search-box">
+              ⌕
+              <input
+                id="productSearch"
+                type="search"
+                placeholder="Buscar produto..."
+                aria-label="Buscar produto"
+              >
+            </label>
+
+            <span class="result-count" id="productCount">
+              0 produtos
+            </span>
+
+          </div>
+
+
+          <article class="panel table-panel">
+
+            <div class="table-wrap">
+
+              <table>
+
+                <thead>
+                  <tr>
+                    <th>PRODUTO</th>
+                    <th>PREÇO DE VENDA</th>
+                    <th>ESTOQUE ATUAL</th>
+                    <th>STATUS</th>
+                    <th></th>
+                  </tr>
+                </thead>
+
+                <tbody id="productsTable">
+                  <tr>
+                    <td colspan="5" class="empty-cell">
+                      Cadastre seu primeiro produto.
+                    </td>
+                  </tr>
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </article>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- VENDAS -->
+        <!-- ================================= -->
+
+        <section id="page-sales" class="page">
+
+          <div class="page-heading">
+
+            <div>
+              <div class="eyebrow">PONTO DE VENDA</div>
+
+              <h1>
+                Registrar venda<span class="accent-dot">.</span>
+              </h1>
+
+              <p>
+                Registre uma saída e atualize o estoque automaticamente.
+              </p>
+            </div>
+
+          </div>
+
+
+          <div class="sales-layout">
+
+            <article class="panel form-panel">
+
+              <div class="panel-heading">
+
+                <div>
+                  <h2>Nova venda</h2>
+                  <p>Preencha os dados da operação.</p>
+                </div>
+
+                <span class="panel-icon">↗</span>
+
+              </div>
+
+
+              <form id="saleForm" class="form-grid">
+
+                <label class="wide">
+                  Produto
+
+                  <select id="saleProduct" required>
+                    <option value="">Selecione um produto</option>
+                  </select>
+                </label>
+
+
+                <label>
+                  Quantidade
+
+                  <input
+                    id="saleQuantity"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="1"
+                    required
+                  >
+
+                  <small id="saleStockHint" class="field-hint">
+                    Selecione um produto para ver o estoque.
+                  </small>
+                </label>
+
+
+                <label>
+                  Valor unitário (R$)
+
+                  <input
+                    id="salePrice"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    required
+                  >
+                </label>
+
+
+                <label class="wide">
+                  Observação (opcional)
+
+                  <input
+                    id="saleNote"
+                    maxlength="120"
+                    placeholder="Ex.: venda presencial"
+                  >
+                </label>
+
+
+                <div class="sale-total wide">
+                  <span>Total da venda</span>
+                  <strong id="saleTotal">R$ 0,00</strong>
+                </div>
+
+
+                <button class="btn primary wide" type="submit">
+                  Confirmar venda <span>→</span>
+                </button>
+
+                <p id="saleError" class="form-error wide" role="alert"></p>
+
+              </form>
+
+            </article>
+
+
+            <aside class="panel sale-help">
+
+              <div class="help-symbol">✓</div>
+
+              <h2>Baixa automática</h2>
+
+              <p>
+                Ao confirmar, o sistema verifica o estoque disponível
+                e desconta a quantidade vendida. A operação também
+                entra no histórico.
+              </p>
+
+              <div class="help-rule"></div>
+
+              <div class="help-row">
+                <span>Estoque atualizado</span>
+                <b>Em tempo real</b>
+              </div>
+
+              <div class="help-row">
+                <span>Histórico da venda</span>
+                <b>Automático</b>
+              </div>
+
+            </aside>
+
+          </div>
+
+
+          <article class="panel recent-panel">
+
+            <div class="panel-heading">
+              <div>
+                <h2>Vendas recentes</h2>
+                <p>Últimas vendas registradas</p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+
+              <table>
+
+                <thead>
+                  <tr>
+                    <th>PRODUTO</th>
+                    <th>QUANTIDADE</th>
+                    <th>VALOR TOTAL</th>
+                    <th>DATA</th>
+                  </tr>
+                </thead>
+
+                <tbody id="salesTable">
+                  <tr>
+                    <td colspan="4" class="empty-cell">
+                      Nenhuma venda registrada.
+                    </td>
+                  </tr>
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </article>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- ESTOQUE -->
+        <!-- ================================= -->
+
+        <section id="page-stock" class="page">
+
+          <div class="page-heading">
+
+            <div>
+              <div class="eyebrow">CONTROLE DE INVENTÁRIO</div>
+
+              <h1>
+                Estoque<span class="accent-dot">.</span>
+              </h1>
+
+              <p>
+                Veja o que está disponível e identifique rapidamente
+                o que precisa de reposição.
+              </p>
+            </div>
+
+            <button class="btn primary" id="stockEntryBtn">
+              ＋ Registrar entrada
+            </button>
+
+          </div>
+
+
+          <div class="stats-grid small-stats stock-stats">
+
+            <article class="stat-card">
+
+              <div class="stat-top">
+                <span>Variações cadastradas</span>
+                <span class="stat-icon purple">▦</span>
+              </div>
+
+              <strong id="stockProducts">0</strong>
+
+              <small>Produtos diferentes no catálogo</small>
+
+            </article>
+
+
+            <article class="stat-card">
+
+              <div class="stat-top">
+                <span>Unidades disponíveis</span>
+                <span class="stat-icon green">✓</span>
+              </div>
+
+              <strong id="stockAvailable">0</strong>
+
+              <small>Soma de todas as quantidades</small>
+
+            </article>
+
+
+            <article class="stat-card">
+
+              <div class="stat-top">
+                <span>Variações zeradas</span>
+                <span class="stat-icon orange">!</span>
+              </div>
+
+              <strong id="stockEmpty">0</strong>
+
+              <small>Precisam de reposição</small>
+
+            </article>
+
+          </div>
+
+
+          <article class="panel stock-browser">
+
+            <div class="stock-browser-heading">
+
+              <div>
+                <h2>Seus produtos</h2>
+                <p>Organizados por marca ou modelo</p>
+              </div>
+
+              <span class="result-count" id="stockCount">
+                0 variações
+              </span>
+
+            </div>
+
+
+            <div class="stock-toolbar">
+
+              <label class="search-box stock-search">
+                ⌕
+
+                <input
+                  id="stockSearch"
+                  type="search"
+                  placeholder="Buscar marca ou sabor..."
+                  aria-label="Buscar no estoque"
+                >
+              </label>
+
+
+              <select
+                id="stockFilter"
+                class="stock-filter"
+                aria-label="Filtrar estoque"
+              >
+                <option value="all">Todos os produtos</option>
+                <option value="available">Com estoque</option>
+                <option value="low">Estoque baixo</option>
+                <option value="empty">Sem estoque</option>
+              </select>
+
+            </div>
+
+
+            <div id="stockGroups" class="stock-groups">
+              <div class="empty-state">
+                Nenhum produto cadastrado.
+              </div>
+            </div>
+
+          </article>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- MOVIMENTAÇÕES -->
+        <!-- ================================= -->
+
+        <section id="page-history" class="page">
+
+          <div class="page-heading">
+
+            <div>
+              <div class="eyebrow">RASTREABILIDADE</div>
+
+              <h1>
+                Movimentações<span class="accent-dot">.</span>
+              </h1>
+
+              <p>
+                Histórico de entradas, vendas e ajustes de estoque.
+              </p>
+            </div>
+
+          </div>
+
+
+          <article class="panel table-panel">
+
+            <div class="table-wrap">
+
+              <table>
+
+                <thead>
+                  <tr>
+                    <th>DESCRIÇÃO</th>
+                    <th>TIPO</th>
+                    <th>QUANTIDADE</th>
+                    <th>DATA</th>
+                    <th>OBSERVAÇÃO</th>
+                  </tr>
+                </thead>
+
+                <tbody id="historyTable">
+                  <tr>
+                    <td colspan="5" class="empty-cell">
+                      Nenhuma movimentação registrada.
+                    </td>
+                  </tr>
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </article>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- RELATÓRIOS -->
+        <!-- ================================= -->
+
+        <section id="page-reports" class="page">
+
+          <div class="page-heading">
+
+            <div>
+              <div class="eyebrow">DESEMPENHO</div>
+
+              <h1>
+                Relatórios<span class="accent-dot">.</span>
+              </h1>
+
+              <p>
+                Indicadores consolidados das vendas registradas.
+              </p>
+            </div>
+
+            <button class="btn secondary" id="exportCsvBtn">
+              ↓ Exportar vendas CSV
+            </button>
+
+          </div>
+
+
+          <div class="stats-grid">
+
+            <article class="stat-card">
+
+              <div class="stat-top">
+                <span>Faturamento</span>
+                <span class="stat-icon purple">R$</span>
+              </div>
+
+              <strong id="reportRevenue">R$ 0,00</strong>
+
+            </article>
+
+
+            <article class="stat-card">
+
+              <div class="stat-top">
+                <span>Itens vendidos</span>
+                <span class="stat-icon blue">↗</span>
+              </div>
+
+              <strong id="reportItems">0</strong>
+
+            </article>
+
+
+            <article class="stat-card">
+
+              <div class="stat-top">
+                <span>Vendas</span>
+                <span class="stat-icon green">▤</span>
+              </div>
+
+              <strong id="reportCount">0</strong>
+
+            </article>
+
+          </div>
+
+
+          <article class="panel">
+
+            <div class="panel-heading">
+
+              <div>
+                <h2>Produtos mais vendidos</h2>
+                <p>Ordenados por quantidade vendida</p>
+              </div>
+
+            </div>
+
+            <div id="topProducts" class="ranking-list">
+              <div class="empty-state">
+                Ainda não há vendas para analisar.
+              </div>
+            </div>
+
+          </article>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- CONFIGURAÇÕES -->
+        <!-- ================================= -->
+
+        <section id="page-settings" class="page">
+
+          <div class="page-heading">
+
+            <div>
+              <div class="eyebrow">PREFERÊNCIAS</div>
+
+              <h1>
+                Configurações<span class="accent-dot">.</span>
+              </h1>
+
+              <p>
+                Informações da sessão e acesso ao sistema.
+              </p>
+            </div>
+
+          </div>
+
+
+          <article class="panel settings-panel">
+
+            <div class="settings-icon">◎</div>
+
+            <div>
+              <h2>Conta conectada</h2>
+
+              <p class="muted">
+                O usuário autenticado no momento.
+              </p>
+
+              <strong id="settingsEmail">—</strong>
+            </div>
+
+          </article>
+
+
+          <article class="panel settings-panel">
+
+            <div class="settings-icon">☁</div>
+
+            <div>
+              <h2>Banco de dados</h2>
+
+              <p class="muted">
+                Firebase Realtime Database com sincronização em tempo real.
+              </p>
+
+              <span class="status-text">
+                ● Conexão ativa nesta sessão
+              </span>
+            </div>
+
+          </article>
+
+
+          <div class="notice">
+            <b>Importante:</b>
+            o acesso é controlado pelo Firebase Authentication e
+            pelas regras do Realtime Database. Configure os dois
+            e-mails autorizados antes de usar com dados reais.
+          </div>
+
+        </section>
+
+
+        <footer class="footer">
+          STOCKFLOW
+          <span>•</span>
+          Gestão clara. Decisões melhores.
+        </footer>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- NAVEGAÇÃO MOBILE -->
+  <nav class="mobile-bottom-nav" aria-label="Navegação principal">
+
+    <button class="mobile-nav-link active" data-page="dashboard">
+      <span>⌂</span>
+      <small>Início</small>
+    </button>
+
+    <button class="mobile-nav-link" data-page="sales">
+      <span>↗</span>
+      <small>Vendas</small>
+    </button>
+
+    <button class="mobile-nav-link" data-page="products">
+      <span>▦</span>
+      <small>Produtos</small>
+    </button>
+
+    <button class="mobile-nav-link" data-page="stock">
+      <span>▤</span>
+      <small>Estoque</small>
+    </button>
+
+    <button
+      class="mobile-nav-link"
+      id="mobileMoreBtn"
+      type="button"
+    >
+      <span>•••</span>
+      <small>Mais</small>
+    </button>
+
+  </nav>
+
+
+  <!-- MODAL DE PRODUTO -->
+  <div id="modal" class="modal hidden">
+
+    <div class="modal-backdrop" data-close-modal></div>
+
+    <div class="modal-card">
+
+      <div class="modal-heading">
+
+        <div>
+          <div class="eyebrow" id="modalEyebrow">CADASTRO</div>
+          <h2 id="modalTitle">Novo produto</h2>
+        </div>
+
+        <button
+          class="icon-btn"
+          data-close-modal
+          type="button"
+          aria-label="Fechar janela"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <form id="productForm" class="form-grid">
+
+        <input id="editProductId" type="hidden">
+
+        <label class="wide">
+          Nome do produto
+
+          <input
+            id="productName"
+            maxlength="80"
+            placeholder="Ex.: Elfbar"
+            required
+          >
+        </label>
+
+
+        <label class="wide">
+          Descrição / variação
+
+          <input
+            id="productDescription"
+            maxlength="120"
+            placeholder="Ex.: sabor, modelo ou tamanho"
+          >
+        </label>
+
+
+        <label>
+          Preço de venda (R$)
+
+          <input
+            id="productPrice"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="0,00"
+            required
+          >
+        </label>
+
+
+        <label>
+          Estoque inicial
+
+          <input
+            id="productQuantity"
+            type="number"
+            min="0"
+            step="1"
+            value="0"
+            required
+          >
+        </label>
+
+
+        <div class="modal-actions wide">
+
+          <button
+            type="button"
+            class="btn secondary"
+            data-close-modal
+          >
+            Cancelar
+          </button>
+
+          <button class="btn primary" type="submit">
+            Salvar produto
+          </button>
+
+        </div>
+
+        <p id="productError" class="form-error wide" role="alert"></p>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- MODAL DE ENTRADA DE ESTOQUE -->
+  <div id="entryModal" class="modal hidden">
+
+    <div class="modal-backdrop" data-close-entry></div>
+
+    <div class="modal-card">
+
+      <div class="modal-heading">
+
+        <div>
+          <div class="eyebrow">REPOSIÇÃO</div>
+          <h2>Entrada de estoque</h2>
+        </div>
+
+        <button
+          class="icon-btn"
+          data-close-entry
+          type="button"
+          aria-label="Fechar janela"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <form id="entryForm" class="form-grid">
+
+        <label class="wide">
+          Produto
+
+          <select id="entryProduct" required>
+            <option value="">Selecione</option>
+          </select>
+        </label>
+
+
+        <label class="wide">
+          Quantidade recebida
+
+          <input
+            id="entryQuantity"
+            type="number"
+            min="1"
+            step="1"
+            required
+          >
+        </label>
+
+
+        <label class="wide">
+          Observação
+
+          <input
+            id="entryNote"
+            maxlength="120"
+            placeholder="Ex.: compra de fornecedor"
+          >
+        </label>
+
+
+        <div class="modal-actions wide">
+
+          <button
+            type="button"
+            class="btn secondary"
+            data-close-entry
+          >
+            Cancelar
+          </button>
+
+          <button class="btn primary" type="submit">
+            Registrar entrada
+          </button>
+
+        </div>
+
+        <p id="entryError" class="form-error wide" role="alert"></p>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- NOTIFICAÇÕES -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+  <!-- JAVASCRIPT -->
+  <script type="module" src="./app.js"></script>
+
+</body>
+</html>

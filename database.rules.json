@@ -1,0 +1,10 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "stockflow": {
+      ".read": "auth != null && (auth.token.email === 'SEU_EMAIL_AQUI' || auth.token.email === 'EMAIL_DO_SEGUNDO_USUARIO_AQUI')",
+      ".write": "auth != null && (auth.token.email === 'SEU_EMAIL_AQUI' || auth.token.email === 'EMAIL_DO_SEGUNDO_USUARIO_AQUI')"
+    }
+  }
+}
