@@ -17,14 +17,11 @@
 
 <body>
 
-  <a href="#page-dashboard" class="skip-link">Pular para o conteúdo</a>
-
   <!-- LOGIN -->
   <section id="loginScreen" class="login-screen">
     <div class="login-card">
 
       <div class="brand-mark large">S</div>
-
       <div class="eyebrow">GESTÃO INTELIGENTE</div>
 
       <h1>STOCK<span>FLOW</span></h1>
@@ -74,6 +71,12 @@
     </div>
   </section>
 
+  <!-- APLICAÇÃO -->
+  <div id="appShell" class="app-shell hidden">
+
+    <a href="#page-dashboard" class="skip-link">
+      Pular para o conteúdo
+    </a>
 
   <!-- APLICAÇÃO -->
   <div id="appShell" class="app-shell hidden">
@@ -1022,7 +1025,41 @@
       </div>
 
     </main>
+        <!-- NAVEGAÇÃO MOBILE -->
+    <nav class="mobile-bottom-nav" aria-label="Navegação principal">
 
+      <button class="mobile-nav-link active" data-page="dashboard">
+        <span>⌂</span>
+        <small>Início</small>
+      </button>
+
+      <button class="mobile-nav-link" data-page="sales">
+        <span>↗</span>
+        <small>Vendas</small>
+      </button>
+
+      <button class="mobile-nav-link" data-page="products">
+        <span>▦</span>
+        <small>Produtos</small>
+      </button>
+
+      <button class="mobile-nav-link" data-page="stock">
+        <span>▤</span>
+        <small>Estoque</small>
+      </button>
+
+      <button
+        class="mobile-nav-link"
+        id="mobileMoreBtn"
+        type="button"
+      >
+        <span>•••</span>
+        <small>Mais</small>
+      </button>
+
+    </nav>
+
+  </div>
   </div>
 
 

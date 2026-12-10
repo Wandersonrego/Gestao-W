@@ -1763,7 +1763,6 @@ td {
     box-shadow: 0 0 0 1000px #14202B inset !important;
     transition: background-color 9999s ease-in-out 0s;
 }
-
 /* Esconder navegação enquanto estiver na tela de login */
 
 body:has(#loginScreen:not(.hidden)) .skip-link,
