@@ -1773,3 +1773,23 @@ body:has(#loginScreen:not(.hidden)) .topbar,
 body:has(#loginScreen:not(.hidden)) .sidebar-backdrop {
     display: none !important;
 }
+
+/* CORREÇÃO DEFINITIVA — LOGIN NO CELULAR */
+
+body:has(#loginScreen:not(.hidden)) .mobile-bottom-nav,
+body:has(#loginScreen:not(.hidden)) .mobile-nav-link,
+body:has(#loginScreen:not(.hidden)) #mobileMoreBtn,
+body:has(#loginScreen:not(.hidden)) .skip-link {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    body:has(#loginScreen:not(.hidden)) .app-shell {
+        display: none !important;
+    }
+
+    body:has(#loginScreen:not(.hidden)) .login-screen {
+        min-height: 100dvh;
+        width: 100%;
+    }
+}
