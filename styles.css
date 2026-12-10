@@ -1792,3 +1792,63 @@ body:has(#loginScreen:not(.hidden)) .skip-link {
         width: 100%;
     }
 }
+
+
+/* AJUSTES DE TIPOGRAFIA PARA CELULAR */
+@media (max-width: 600px) {
+
+  body {
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: 25px !important;
+  }
+
+  h2 {
+    font-size: 17px !important;
+  }
+
+  h3 {
+    font-size: 15px !important;
+  }
+
+  p {
+    font-size: 12px;
+  }
+
+  small {
+    font-size: 10px;
+  }
+
+  .page-heading p {
+    font-size: 12px;
+  }
+
+  .stat-card strong {
+    font-size: 21px;
+  }
+
+  .stat-card span {
+    font-size: 11px;
+  }
+
+  .btn {
+    font-size: 12px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 13px !important;
+  }
+
+  .nav-link {
+    font-size: 12px;
+  }
+
+  .breadcrumb {
+    font-size: 11px;
+  }
+
+}
