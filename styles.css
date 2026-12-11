@@ -1793,7 +1793,6 @@ body:has(#loginScreen:not(.hidden)) .skip-link {
     }
 }
 
-
 /* AJUSTES DE TIPOGRAFIA PARA CELULAR */
 @media (max-width: 600px) {
 
@@ -1851,4 +1850,20 @@ body:has(#loginScreen:not(.hidden)) .skip-link {
     font-size: 11px;
   }
 
+}
+/* STOCKFLOW — CORREÇÃO DO SELETOR DE PRODUTOS */
+.form-grid select,
+.form-grid select option {
+    background-color: #101820 !important;
+    color: #F1F5F9 !important;
+}
+
+.form-grid select {
+    border: 1px solid #304253 !important;
+    color-scheme: dark;
+}
+
+.form-grid select option:checked {
+    background-color: #17375A !important;
+    color: #FFFFFF !important;
 }
